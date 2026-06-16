@@ -154,5 +154,6 @@ export type EvidenceCorpus = {
   resumeText: string;
   resumeProfile: ResumeProfile;
   positioningBrief?: PositioningBrief;
+  jdProfile?: JDProfile;
   userAnswers: Array<{ skillKey: string; question: string; answer: string }>;
 };

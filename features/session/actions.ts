@@ -264,6 +264,7 @@ export async function generateCustomizedResume(sessionId: string) {
     resumeText: JSON.stringify(original),
     resumeProfile: original,
     positioningBrief,
+    jdProfile,
     userAnswers,
   };
 

@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Resume {
+  id               String   @id @default(cuid())
+  originalFilePath String
+  originalFileName String
+  mimeType         String
+  parsedContent    Json
+  createdAt        DateTime @default(now())
+
+  sessions CustomizationSession[]
+}
+
+model JobDescription {
+  id         String   @id @default(cuid())
+  rawContent String   @db.Text
+  parsedData Json
+  createdAt  DateTime @default(now())
+
+  sessions CustomizationSession[]
+}
+
+enum SessionStatus {
+  UPLOADED
+  ANALYZED
+  QUESTIONING
+  REWRITTEN
+  EXPORTED
+}
+
+model CustomizationSession {
+  id        String        @id @default(cuid())
+  resumeId  String
+  jdId      String
+  status    SessionStatus @default(UPLOADED)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  resume            Resume             @relation(fields: [resumeId], references: [id], onDelete: Cascade)
+  jobDescription    JobDescription     @relation(fields: [jdId], references: [id], onDelete: Cascade)
+  gapAnalysis       GapAnalysis?
+  customizedResumes CustomizedResume[]
+}
+
+model GapAnalysis {
+  id               String @id @default(cuid())
+  sessionId        String @unique
+  provenSkills     Json
+  possibleSkills   Json
+  missingSkills    Json
+  positioningBrief Json?
+
+  session   CustomizationSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  questions Question[]
+}
+
+enum QuestionStatus {
+  PENDING
+  ANSWERED
+  SKIPPED
+}
+
+model Question {
+  id               String         @id @default(cuid())
+  gapAnalysisId    String
+  skillKey         String
+  question         String         @db.Text
+  answer           String?        @db.Text
+  parentQuestionId String?
+  status           QuestionStatus @default(PENDING)
+  createdAt        DateTime       @default(now())
+
+  gapAnalysis GapAnalysis @relation(fields: [gapAnalysisId], references: [id], onDelete: Cascade)
+}
+
+model CustomizedResume {
+  id          String   @id @default(cuid())
+  sessionId   String
+  content     Json
+  changes     Json
+  gapAnalysis Json?
+  createdAt   DateTime @default(now())
+
+  session CustomizationSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}

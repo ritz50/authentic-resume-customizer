@@ -59,7 +59,8 @@ class VercelBlobStorage implements FileStorageService {
 }
 
 export function getFileStorage(): FileStorageService {
-  if (process.env.BLOB_READ_WRITE_TOKEN) {
+  // Vercel Blob: legacy token or newer store + OIDC (BLOB_STORE_ID)
+  if (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID) {
     return new VercelBlobStorage();
   }
   return new LocalFileStorage();

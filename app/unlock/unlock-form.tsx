@@ -29,7 +29,10 @@ export function UnlockForm() {
     <div className="flex min-h-screen items-center justify-center px-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>Enter app password</CardTitle>
+          <CardTitle>Enter access password</CardTitle>
+          <p className="text-sm font-normal text-zinc-500">
+            Demo access — password shared privately.
+          </p>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

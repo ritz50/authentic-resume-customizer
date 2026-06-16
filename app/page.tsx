@@ -12,6 +12,7 @@ import {
   RoleTransitionArtifact,
 } from "@/components/landing/value-artifacts";
 import { ArtifactGifShowcase } from "@/components/landing/artifact-gif-showcase";
+import { getCustomizeStartHref } from "@/lib/auth/entry-path";
 
 const STEPS = [
   { icon: Upload, label: "Upload", detail: "Resume + JD" },
@@ -21,6 +22,8 @@ const STEPS = [
 ];
 
 export default function LandingPage() {
+  const startHref = getCustomizeStartHref();
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#f6f4ff] text-slate-900">
       <div className="pointer-events-none absolute inset-0">
@@ -46,7 +49,7 @@ export default function LandingPage() {
             <span className="font-semibold tracking-tight">Authentic Resume</span>
           </div>
           <Link
-            href="/customize/new"
+            href={startHref}
             className="rounded-full bg-white px-4 py-2 text-sm font-medium text-indigo-700 shadow-sm ring-1 ring-indigo-100 transition hover:bg-indigo-50 hover:shadow-md"
           >
             Get started
@@ -81,7 +84,7 @@ export default function LandingPage() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link
-                href="/customize/new"
+                href={startHref}
                 className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-7 text-sm font-semibold text-white shadow-xl shadow-indigo-500/30 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-indigo-500/40"
               >
                 Customize my resume

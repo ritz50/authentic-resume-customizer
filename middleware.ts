@@ -40,8 +40,12 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
+  // Landing page is public; password is required when entering the app flow.
+  if (pathname === "/" || pathname.startsWith("/unlock")) {
+    return NextResponse.next();
+  }
+
   if (
-    pathname.startsWith("/unlock") ||
     pathname.startsWith("/_next") ||
     pathname.startsWith("/favicon")
   ) {
